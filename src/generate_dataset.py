@@ -7,7 +7,7 @@ import pandas as pd
 
 
 def main():
-    output_dir = Path("data")
+    output_dir = Path(__file__).resolve().parent.parent / "data"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     rng = np.random.default_rng(42)

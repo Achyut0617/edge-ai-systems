@@ -1,4 +1,4 @@
-﻿"""Load the trained model and predict cold-storage risk."""
+"""Load the trained model and predict cold-storage risk."""
 
 from pathlib import Path
 import time
@@ -7,7 +7,9 @@ import joblib
 import pandas as pd
 
 
-MODEL_PATH = Path("models/cold_storage_model.pkl")
+# Resolve from the repo root so this works from any working directory.
+ROOT = Path(__file__).resolve().parent.parent
+MODEL_PATH = ROOT / "models" / "cold_storage_model.pkl"
 FEATURES = ["temperature_c", "humidity_pct", "excursion_minutes"]
 
 

@@ -1,4 +1,4 @@
-﻿"""Train and evaluate the cold-storage risk classifier."""
+"""Train and evaluate the cold-storage risk classifier."""
 
 import json
 from pathlib import Path
@@ -15,10 +15,13 @@ from sklearn.metrics import (
 from sklearn.model_selection import train_test_split
 
 
+ROOT = Path(__file__).resolve().parent.parent
+
+
 def main():
-    data_path = Path("data/sensor_dataset.csv")
-    model_dir = Path("models")
-    reports_dir = Path("reports")
+    data_path = ROOT / "data" / "sensor_dataset.csv"
+    model_dir = ROOT / "models"
+    reports_dir = ROOT / "reports"
 
     model_dir.mkdir(parents=True, exist_ok=True)
     reports_dir.mkdir(parents=True, exist_ok=True)
