@@ -3,9 +3,9 @@
 [![CI](https://github.com/Achyut0617/edge-ai-systems/actions/workflows/ci.yml/badge.svg)](https://github.com/Achyut0617/edge-ai-systems/actions/workflows/ci.yml)
 
 AI that runs where the data is: on a Jetson board, a local machine or a sensor
-gateway, with no cloud round trip. These projects come from my B.Tech in Computer
-Science and Engineering (AI & Edge Computing). They began as semester coursework
-and I have kept extending them past what the assignments asked for.
+gateway, with no cloud round trip. All three were built as graded semester projects
+in my B.Tech in Computer Science and Engineering (AI & Edge Computing). Each one also
+has features I added myself, beyond what the semester brief asked for.
 
 Each project is a standalone folder, merged here with its full commit history.
 
