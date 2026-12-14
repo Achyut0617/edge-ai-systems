@@ -1,6 +1,6 @@
 import json
 import sqlite3
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
@@ -30,24 +30,27 @@ class TaskStore:
 
     def create(self, text: str, source: str) -> str:
         task_id = str(uuid4())
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(UTC).isoformat()
         with self._connect() as db:
-            db.execute("INSERT INTO tasks(task_id,text,source,status,created_at,updated_at) VALUES(?,?,?,?,?,?)",
+            db.execute("INSERT INTO tasks(task_id,text,source,status,created_at,updated_at) "
+                       "VALUES(?,?,?,?,?,?)",
                        (task_id, text, source, TaskStatus.RECEIVED.value, now, now))
         self.event(task_id, "task_received", "Task accepted", {"source": source})
         return task_id
 
     def update(self, task_id: str, status: TaskStatus, result: str | None = None):
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(UTC).isoformat()
         with self._connect() as db:
-            db.execute("UPDATE tasks SET status=?, result=COALESCE(?,result), updated_at=? WHERE task_id=?",
+            db.execute("UPDATE tasks SET status=?, result=COALESCE(?,result), updated_at=? "
+                       "WHERE task_id=?",
                        (status.value, result, now, task_id))
         self.event(task_id, "status_changed", status.value, {})
 
     def event(self, task_id: str | None, event_type: str, message: str, metadata: dict):
         with self._connect() as db:
-            db.execute("INSERT INTO events(task_id,event_type,message,created_at,metadata) VALUES(?,?,?,?,?)",
-                       (task_id, event_type, message, datetime.now(timezone.utc).isoformat(),
+            db.execute("INSERT INTO events(task_id,event_type,message,created_at,metadata) "
+                       "VALUES(?,?,?,?,?)",
+                       (task_id, event_type, message, datetime.now(UTC).isoformat(),
                         json.dumps(metadata)))
 
     def recent(self, limit: int = 20):

@@ -15,7 +15,7 @@ class TranscriptEvent:
 
 
 class VoskStreamingRecognizer:
-    \"\"\"Vosk streaming recognizer. Feed mono 16-bit PCM frames at model sample rate.\"\"\"
+    """Vosk streaming recognizer. Feed mono 16-bit PCM frames at model sample rate."""
 
     def __init__(self, model_path: str | Path, sample_rate: int = 16000) -> None:
         path = Path(model_path)

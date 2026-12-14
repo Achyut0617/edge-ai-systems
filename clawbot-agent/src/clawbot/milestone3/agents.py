@@ -1,7 +1,9 @@
 import asyncio
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Awaitable, Callable
+
 from .models import Task, TaskResult
+
 
 @dataclass(frozen=True)
 class DelegationContext:
@@ -37,7 +39,7 @@ class AgentCoordinator:
             try:
                 output = await asyncio.wait_for(worker(task, context), self.timeout_seconds)
                 return TaskResult(task.task_id, "completed", output=output)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 return TaskResult(task.task_id, "timeout", error="Worker timed out")
             except Exception as exc:
                 return TaskResult(task.task_id, "failed", error=str(exc))

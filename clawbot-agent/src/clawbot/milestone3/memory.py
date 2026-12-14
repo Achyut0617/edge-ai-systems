@@ -3,13 +3,17 @@ import sqlite3
 import uuid
 from pathlib import Path
 
+
 class MemoryStore:
     """Explicit local memory. Search is SQL text matching, not semantic retrieval."""
     def __init__(self, path="data/clawbot_memory.db"):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self._db() as db:
-            db.execute("CREATE TABLE IF NOT EXISTS memories (id TEXT PRIMARY KEY, content TEXT NOT NULL, tags TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP, expires_at TEXT)")
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS memories (id TEXT PRIMARY KEY, content TEXT NOT NULL, "
+                "tags TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP, expires_at TEXT)"
+            )
 
     def _db(self):
         db = sqlite3.connect(self.path)
@@ -29,8 +33,12 @@ class MemoryStore:
         if not 1 <= limit <= 100:
             raise ValueError("limit must be 1..100")
         with self._db() as db:
-            rows = db.execute("SELECT * FROM memories WHERE content LIKE ? AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP) ORDER BY created_at DESC LIMIT ?",
-                              (f"%{query.strip()}%", limit)).fetchall()
+            rows = db.execute(
+                "SELECT * FROM memories WHERE content LIKE ? "
+                "AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP) "
+                "ORDER BY created_at DESC LIMIT ?",
+                (f"%{query.strip()}%", limit),
+            ).fetchall()
         result = []
         for row in rows:
             tags = json.loads(row["tags"])

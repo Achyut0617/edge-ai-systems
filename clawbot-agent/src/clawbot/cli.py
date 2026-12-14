@@ -17,8 +17,16 @@ def doctor():
     settings = get_settings()
     runtime = AgentRuntime(settings)
     console.print(Panel.fit("[bold]ClawBot diagnostics[/bold]"))
-    console.print(f"OpenClaw CLI: {'[green]found[/green]' if runtime.orchestrator.available() else '[yellow]not found[/yellow]'}")
-    console.print(f"Microphone: {'[green]available[/green]' if VoiceInput.microphone_available() else '[yellow]unavailable (text mode works)[/yellow]'}")
+    openclaw = (
+        "[green]found[/green]" if runtime.orchestrator.available()
+        else "[yellow]not found[/yellow]"
+    )
+    microphone = (
+        "[green]available[/green]" if VoiceInput.microphone_available()
+        else "[yellow]unavailable (text mode works)[/yellow]"
+    )
+    console.print(f"OpenClaw CLI: {openclaw}")
+    console.print(f"Microphone: {microphone}")
     console.print(f"Database: {settings.db_path}")
     console.print(f"Approval required: {settings.require_approval}")
 
@@ -37,7 +45,9 @@ def setup():
     else:
         console.print("3. Install OpenClaw:")
         console.print("   [cyan]curl -fsSL https://openclaw.ai/install.sh | bash[/cyan]")
-    console.print("4. Run [cyan]openclaw onboard[/cyan], then [cyan]openclaw gateway status[/cyan].")
+    console.print(
+        "4. Run [cyan]openclaw onboard[/cyan], then [cyan]openclaw gateway status[/cyan]."
+    )
     console.print("5. Run [cyan]clawbot doctor[/cyan], then [cyan]clawbot chat[/cyan].")
 
 
@@ -50,7 +60,9 @@ def chat():
     console.print(Panel.fit("[bold cyan]ClawBot Agent[/bold cyan]\n"
                             "Text is always available. Commands: /voice /history /help /quit"))
     if not runtime.orchestrator.available():
-        console.print("[yellow]OpenClaw CLI not detected. Install it before sending tasks.[/yellow]")
+        console.print(
+            "[yellow]OpenClaw CLI not detected. Install it before sending tasks.[/yellow]"
+        )
     pending_text = None
     while True:
         try:
@@ -78,7 +90,9 @@ def chat():
             speak(result, settings.tts_enabled)
             continue
         if command == "/help":
-            console.print("/voice — capture one voice command\n/history — recent tasks\n/quit — exit")
+            console.print(
+                "/voice — capture one voice command\n/history — recent tasks\n/quit — exit"
+            )
             continue
         if command == "/history":
             table = Table("Task", "Status", "Input")
@@ -104,7 +118,8 @@ def chat():
         task_id, result = runtime.submit(text, source="voice" if command == "/voice" else "text")
         if result == "APPROVAL_REQUIRED":
             console.print(Panel(f"Task: {task_id}\n{text}\n\n"
-                                "This task requires explicit approval. Send it again prefixed with /approve "
+                                "This task requires explicit approval. "
+                                "Send it again prefixed with /approve "
                                 "after reviewing the requested action."))
             # The user must explicitly resubmit the exact text with /approve.
             continue
@@ -114,7 +129,9 @@ def chat():
 
 @app.command()
 def run(text: str = typer.Argument(..., help="Task to send to OpenClaw"),
-        approve: bool = typer.Option(False, "--approve", help="Approve this task for orchestration")):
+        approve: bool = typer.Option(
+            False, "--approve", help="Approve this task for orchestration"
+        )):
     """Submit one task."""
     settings = get_settings()
     task_id, result = AgentRuntime(settings).submit(text, approved=approve)

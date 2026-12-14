@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 import queue
+
 import sounddevice as sd
 
 
 class MicrophoneStream:
-    \"\"\"Bounded microphone frame source. Frames are mono int16 PCM.\"\"\"
+    """Bounded microphone frame source. Frames are mono int16 PCM."""
 
     def __init__(
         self,

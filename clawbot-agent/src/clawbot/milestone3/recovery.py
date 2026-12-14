@@ -2,9 +2,10 @@ import json
 import random
 import sqlite3
 import time
-from pathlib import Path
-from datetime import datetime, timezone
 from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+
 
 @dataclass(frozen=True)
 class RetryPolicy:
@@ -33,12 +34,17 @@ class CheckpointStore:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with sqlite3.connect(self.path) as db:
-            db.execute("CREATE TABLE IF NOT EXISTS checkpoints(task_id TEXT PRIMARY KEY, state TEXT NOT NULL, updated_at TEXT NOT NULL)")
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS checkpoints("
+                "task_id TEXT PRIMARY KEY, state TEXT NOT NULL, updated_at TEXT NOT NULL)"
+            )
 
     def save(self, task_id, state):
         with sqlite3.connect(self.path) as db:
-            db.execute("INSERT INTO checkpoints VALUES(?,?,?) ON CONFLICT(task_id) DO UPDATE SET state=excluded.state, updated_at=excluded.updated_at",
-                       (task_id, json.dumps(state), datetime.now(timezone.utc).isoformat()))
+            db.execute(
+                "INSERT INTO checkpoints VALUES(?,?,?) ON CONFLICT(task_id) DO UPDATE SET "
+                "state=excluded.state, updated_at=excluded.updated_at",
+                       (task_id, json.dumps(state), datetime.now(UTC).isoformat()))
 
     def load(self, task_id):
         with sqlite3.connect(self.path) as db:

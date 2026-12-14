@@ -1,5 +1,5 @@
-from clawbot.store import TaskStore
 from clawbot.models import TaskStatus
+from clawbot.store import TaskStore
 
 
 def test_task_lifecycle(tmp_path):

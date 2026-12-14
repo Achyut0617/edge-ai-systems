@@ -25,7 +25,7 @@ class VADSegment:
 
 
 class VoiceActivitySegmenter:
-    \"\"\"WebRTC VAD segmenter. Input must be mono signed 16-bit PCM at a supported rate.\"\"\"
+    """WebRTC VAD segmenter. Input must be mono signed 16-bit PCM at a supported rate."""
 
     SUPPORTED_RATES = (8000, 16000, 32000, 48000)
 

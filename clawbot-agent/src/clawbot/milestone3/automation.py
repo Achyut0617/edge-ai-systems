@@ -1,5 +1,6 @@
 from urllib.parse import urlparse
 
+
 class PlaywrightBrowser:
     """Read-only browser adapter. No form submission, purchasing, messaging or downloads."""
     def __init__(self, allowed_domains: set[str], headless=True):

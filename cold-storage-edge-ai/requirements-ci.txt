@@ -1,6 +1,6 @@
 # Minimal set to run the tests (no Azure / dashboard packages).
 numpy
 pandas
-scikit-learn
+scikit-learn==1.9.1  # must match the version that saved models/cold_storage_model.pkl
 joblib
 pytest

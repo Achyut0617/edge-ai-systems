@@ -2,9 +2,9 @@
 
 # ClawBot Agent — Intelligent, Secure, Cross-Platform AI Assistant
 
-\<p align="center">   \<strong>A modular AI agent built around OpenClaw orchestration, with unified text and voice interaction, controlled capabilities, and a security-first execution architecture.\</strong> \</p>
+<p align="center">   <strong>A modular AI agent built around OpenClaw orchestration, with unified text and voice interaction, controlled capabilities, and a security-first execution architecture.</strong> </p>
 
-\<p align="center">   \<a href="#-overview">Overview\</a> •   \<a href="#-architecture">Architecture\</a> •   \<a href="#-how-it-works">How It Works\</a> •   \<a href="#-security-model">Security\</a> •   \<a href="#-installation">Installation\</a> •   \<a href="#-roadmap">Roadmap\</a> \</p>
+<p align="center">   <a href="#-overview">Overview</a> •   <a href="#-architecture">Architecture</a> •   <a href="#-how-it-works">How It Works</a> •   <a href="#-security-model">Security</a> •   <a href="#-installation">Installation</a> •   <a href="#-roadmap">Roadmap</a> </p>
 
 ---
 
@@ -985,10 +985,10 @@ Contributions should follow a reviewable engineering process.
 
 ---
 
-\<p align="center">
-&#x20; \<strong>ClawBot Agent\</strong>
-&#x20; \<br/>
-&#x20; Building a controlled, modular, and extensible AI agent.
-&#x20; \<br/>\<br/>
-&#x20; \<sub>Designed for engineering transparency, security, and cross-platform evolution.\</sub>
-\</p>
+<p align="center">
+<strong>ClawBot Agent</strong>
+<br/>
+Building a controlled, modular, and extensible AI agent.
+<br/><br/>
+<sub>Designed for engineering transparency, security, and cross-platform evolution.</sub>
+</p>

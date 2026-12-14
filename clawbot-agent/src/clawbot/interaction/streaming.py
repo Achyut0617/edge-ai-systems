@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import AsyncIterable
 from dataclasses import dataclass
-from typing import AsyncIterable, Literal
+from typing import Literal
 
 
 @dataclass(frozen=True)
@@ -18,11 +19,11 @@ async def consume_response_stream(
     on_text,
     cancelled,
 ) -> str:
-    \"\"\"Consume normalized response events. `on_text` receives each text delta.
+    """Consume normalized response events. `on_text` receives each text delta.
 
     The OpenClaw adapter must translate the documented Gateway stream into these
     provider-neutral events. This function does not parse an invented wire format.
-    \"\"\"
+    """
     assembled: list[str] = []
     expected_sequence = 0
     active_response: str | None = None

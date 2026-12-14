@@ -2,11 +2,11 @@ from __future__ import annotations
 
 
 class OpenWakeWordDetector:
-    \"\"\"Optional OpenWakeWord adapter. Pass the 16 kHz mono int16 PCM frames it expects.
+    """Optional OpenWakeWord adapter. Pass the 16 kHz mono int16 PCM frames it expects.
 
     Install the optional dependencies with: pip install -e '.[wakeword]'.
     Verify the selected model name/path against the installed OpenWakeWord release.
-    \"\"\"
+    """
 
     def __init__(self, model_path: str) -> None:
         if not model_path:

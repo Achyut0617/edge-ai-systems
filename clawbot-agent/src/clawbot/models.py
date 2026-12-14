@@ -1,9 +1,10 @@
-from datetime import datetime, timezone
-from enum import Enum
+from datetime import UTC, datetime
+from enum import StrEnum
+
 from pydantic import BaseModel, Field
 
 
-class TaskStatus(str, Enum):
+class TaskStatus(StrEnum):
     RECEIVED = "received"
     PLANNING = "planning"
     AWAITING_APPROVAL = "awaiting_approval"
@@ -25,5 +26,5 @@ class TaskRecord(BaseModel):
     text: str
     source: str
     status: TaskStatus
-    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    created_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
     result: str | None = None

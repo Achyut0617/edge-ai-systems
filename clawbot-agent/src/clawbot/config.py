@@ -4,7 +4,6 @@ from typing import Any
 
 import yaml
 from platformdirs import user_config_dir, user_data_dir
-from pydantic import BaseModel, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 

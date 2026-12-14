@@ -11,7 +11,7 @@ from .vad import VADConfig, VoiceActivitySegmenter
 
 
 class VoiceInteraction:
-    \"\"\"Hotkey-controlled microphone -> VAD -> Vosk -> final transcript pipeline.\"\"\"
+    """Hotkey-controlled microphone -> VAD -> Vosk -> final transcript pipeline."""
 
     def __init__(
         self,

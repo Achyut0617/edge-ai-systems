@@ -4,7 +4,7 @@ import threading
 
 
 class GlobalHotkey:
-    \"\"\"Small adapter around the keyboard package's global hotkey registration.\"\"\"
+    """Small adapter around the keyboard package's global hotkey registration."""
 
     def __init__(self, shortcut: str, callback) -> None:
         self.shortcut = shortcut

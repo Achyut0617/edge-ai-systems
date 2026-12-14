@@ -20,7 +20,7 @@ class CancellationToken:
 
 
 class InterruptionController:
-    \"\"\"Thread-safe, idempotent cancellation for the active interaction.\"\"\"
+    """Thread-safe, idempotent cancellation for the active interaction."""
 
     def __init__(self) -> None:
         self._lock = threading.Lock()

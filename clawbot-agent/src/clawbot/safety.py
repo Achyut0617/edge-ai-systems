@@ -16,4 +16,6 @@ def inspect_request(text: str, require_approval: bool = True) -> SafetyDecision:
         return SafetyDecision(False, False, "Command exceeds the configured length limit.")
     # This is a policy boundary, not a complete security sandbox. OpenClaw tool
     # permissions must also be configured restrictively.
-    return SafetyDecision(True, require_approval, "Accepted for orchestration; review consequential actions.")
+    return SafetyDecision(
+        True, require_approval, "Accepted for orchestration; review consequential actions."
+    )
